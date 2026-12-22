@@ -150,23 +150,35 @@
     });
   }
 
-  // ---- project filter: chips over the light-trail timeline
+  // ---- projects: one year at a time (newest first), narrowed by system
   var stops = $$("#rows .stop"), years = $$("#rows .yr"), count = $("#pcount"), list = $("#rows");
-  $$(".chip").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var f = btn.dataset.filter, n = 0;
-      $$(".chip").forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
-      stops.forEach(function (r) {
-        var show = f === "all" || (" " + r.dataset.sys + " ").indexOf(" " + f + " ") > -1;
-        r.hidden = !show; if (show) n++;
-      });
-      years.forEach(function (y) {
-        y.hidden = !stops.some(function (r) { return !r.hidden && r.dataset.year === y.dataset.year; });
-      });
-      if (count) count.textContent = S.count.replace("{n}", n);
-      if (list && !reduce) { list.classList.remove("snap"); void list.offsetWidth; list.classList.add("snap"); }
+  var ytabs = $$(".ytab"), chips = $$(".chip"), year = "all", sys = "all";
+  function has(v, set) { return v === "all" || (" " + set + " ").indexOf(" " + v + " ") > -1; }
+  function matches(y, s) { return stops.filter(function (r) { return has(y, r.dataset.years) && has(s, r.dataset.sys); }); }
+  function showProjects() {
+    if (!matches(year, sys).length) year = "all"; // this system has no work in the chosen year
+    var on = matches(year, sys);
+    stops.forEach(function (r) { r.hidden = on.indexOf(r) < 0; });
+    // year headings only help in the full list; there they need a visible project under them
+    years.forEach(function (h) {
+      var n = h.nextElementSibling, any = false;
+      while (n && !n.classList.contains("yr")) { any = any || !n.hidden; n = n.nextElementSibling; }
+      h.hidden = year !== "all" || !any;
     });
-  });
+    ytabs.forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.year === year));
+      b.disabled = !matches(b.dataset.year, sys).length;
+    });
+    chips.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.filter === sys)); });
+    if (count) count.textContent = S.count.replace("{n}", on.length);
+  }
+  function snapProjects() {
+    showProjects();
+    if (list && !reduce) { list.classList.remove("snap"); void list.offsetWidth; list.classList.add("snap"); }
+  }
+  ytabs.forEach(function (b) { b.addEventListener("click", function () { year = b.dataset.year; snapProjects(); }); });
+  chips.forEach(function (b) { b.addEventListener("click", function () { sys = b.dataset.filter; snapProjects(); }); });
+  if (ytabs.length) { year = ytabs[0].dataset.year; showProjects(); }
 
   // ---- quote form -> WhatsApp work order
   var form = $("#rfq"), err = $("#rfq-err");

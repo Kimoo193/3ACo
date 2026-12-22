@@ -218,6 +218,13 @@ html.bare .top, html.bare .hero-text, html.bare .cine-shade, html.bare .dock, ht
 .m-label { color: var(--ink-2); font-size: .93rem; line-height: 1.45; }
 
 /* ---------- projects: light-trail timeline */
+.years { display: flex; gap: var(--s-1); margin-bottom: var(--s-5); border-bottom: 1px solid var(--line-2); overflow-x: auto; scrollbar-width: none; }
+.years::-webkit-scrollbar { display: none; }
+.ytab { flex: none; min-height: 48px; padding: 0 var(--s-4); border: 0; border-bottom: 3px solid transparent; background: none; color: var(--ink-2); font-family: var(--f-display); font-weight: 600; font-size: 1.05rem; cursor: pointer; }
+.ytab:hover { color: var(--ink); }
+.ytab:focus-visible { outline-offset: -3px; }
+.ytab[aria-pressed="true"] { color: var(--brand-2); border-bottom-color: var(--brand-2); }
+.ytab:disabled { color: var(--ink-3); opacity: .45; cursor: default; }
 .filters { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-4); }
 .chip { min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--ink-2); cursor: pointer; font-weight: 500; font-size: .95rem; transition: all .2s var(--ease); }
 .chip:hover { color: var(--ink); border-color: var(--brand); }
@@ -529,3 +536,12 @@ html.bare .top, html.bare .hero-text, html.bare .cine-shade, html.bare .dock, ht
 .rev-google { margin-top: var(--s-5); padding-top: var(--s-5); border-top: 1px solid var(--line-2); }
 .rev-google h3 { font-size: 1.25rem; }
 .rev-google .f { margin-block: var(--s-4); }
+
+/* phones: years and systems are one swipeable row each; the faded edge shows there is more */
+@media (max-width: 640px) {
+  .years, .filters { --fade: right; padding-inline-end: 48px; -webkit-mask-image: linear-gradient(to var(--fade), #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to var(--fade), #000 calc(100% - 48px), transparent); }
+  [dir="rtl"] .years, [dir="rtl"] .filters { --fade: left; }
+  .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .filters::-webkit-scrollbar { display: none; }
+  .chip { flex: none; }
+}

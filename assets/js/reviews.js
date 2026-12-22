@@ -17,7 +17,7 @@
       .then(function (r) { return r.json().then(function (d) { return { status: r.status, data: d }; }); });
   }
 
-  // ---- home page: published reviews. The floor stays hidden until there is at least one.
+  // ---- home page: published reviews. Until there is one, the floor only invites a Google review.
   var floor = $("#reviews");
   if (floor) {
     fetch(API + "/reviews").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
@@ -42,10 +42,8 @@
         list.querySelectorAll("[hidden]").forEach(function (n) { n.hidden = false; });
         more.hidden = true; first.tabIndex = -1; first.focus();
       });
-      floor.hidden = false;
-      $("#contact").dataset.floor = "08"; // the reviews floor takes 07
-      window.dispatchEvent(new Event("resize"));
-    }).catch(function () { /* the floor stays hidden */ });
+      $("#rev-lede").textContent = S.lede;
+    }).catch(function () { /* the invitation stays */ });
   }
 
   // ---- private review page
