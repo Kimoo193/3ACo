@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rate our service | 3A</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#090c11">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Rate our service | 3A">
+<meta property="og:image" content="https://3asolutions.org/assets/img/og.jpg">
+<link rel="icon" href="../assets/img/icon-64.png" type="image/png" sizes="64x64">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;800&family=Readex+Pro:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css?v=2026.26">
+</head>
+<body class="rev-page">
+<main class="rev-main">
+  <div class="rev-bar">
+    <a href="../"><img src="../assets/img/logo-mark-dark-96.png" width="186" height="96" alt="3A Technology Solution"></a>
+  </div>
+  <div class="order">
+    <h1>How was our service?</h1>
+    <p>Your opinion matters to us. It takes less than a minute.</p>
+    <noscript><p class="rev-state">Turn on JavaScript in your browser to send your review.</p></noscript>
+    <p class="rev-state" id="rev-load" role="status">Loading…</p>
+    <p class="rev-state" id="rev-msg" role="status" hidden></p>
+    <form id="rev-form" novalidate hidden>
+      <div class="err" id="rev-err" role="alert" tabindex="-1" hidden></div>
+      <fieldset class="rate"><legend>Your rating</legend><div class="rate-row"><label><input type="radio" name="stars" value="1" aria-label="1 out of 5 stars"><span aria-hidden="true">★</span></label><label><input type="radio" name="stars" value="2" aria-label="2 out of 5 stars"><span aria-hidden="true">★</span></label><label><input type="radio" name="stars" value="3" aria-label="3 out of 5 stars"><span aria-hidden="true">★</span></label><label><input type="radio" name="stars" value="4" aria-label="4 out of 5 stars"><span aria-hidden="true">★</span></label><label><input type="radio" name="stars" value="5" aria-label="5 out of 5 stars"><span aria-hidden="true">★</span></label></div></fieldset>
+      <div class="fields">
+        <label class="f f-wide"><span>Your comment</span><textarea name="text" rows="4" maxlength="600" dir="auto" required></textarea></label>
+        <label class="f"><span>Name</span><input name="name" maxlength="80" autocomplete="name" required></label>
+        <label class="f"><span>Company <small>(optional)</small></span><input name="company" maxlength="80" autocomplete="organization"></label>
+      </div>
+      <p class="rev-note">Ratings of 4 stars and above appear on our site with your name and company as soon as you send them. Lower ratings go to our management and are not published on the site.</p>
+      <button class="btn btn-brand btn-lg" type="submit">Send review</button>
+    </form>
+    <div class="rev-state" id="rev-done" hidden>
+      <h2 id="rev-done-h" tabindex="-1">Thank you</h2>
+      <p id="rev-result"></p>
+      <div class="rev-google">
+        <h3>Share it on Google too</h3>
+        <p>The button copies your comment and opens our Google page. Choose your stars there and paste the comment.</p>
+        <label class="f"><span>Your comment</span><textarea id="rev-copy" rows="3" dir="auto" readonly></textarea></label>
+        <a class="btn btn-brand" id="rev-google" href="https://search.google.com/local/writereview?placeid=ChIJJzJXawBHWBQRci-TO1qOqJc" target="_blank" rel="noopener">Copy comment and open Google</a>
+        <p class="rev-note" id="rev-copied" role="status" hidden>Your comment is copied.</p>
+      </div>
+    </div>
+  </div>
+</main>
+<script>window.__3AR={"api": "https://reviews.3asolutions.org", "starsTpl": "{n} out of 5 stars", "badLink": "This link is not valid. Open the full link as we sent it, or ask us for a new one.", "used": "A review was already sent from this link. Thank you.", "offline": "We could not connect. Please try again shortly.", "errStars": "Choose a star rating.", "errText": "Write your comment.", "errName": "Write your name.", "published": "Your review is now on our site.", "received": "Your review has reached our management. It will not be published on the site."};</script>
+<script src="../assets/js/reviews.js?v=2026.26" defer></script>
+</body>
+</html>
